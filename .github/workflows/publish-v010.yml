@@ -1,0 +1,53 @@
+name: Publish verified Security Scan Governance v0.1.0
+on:
+  push:
+    branches: [release/publish-v0.1.0]
+permissions:
+  contents: read
+env:
+  REPO: hindermath/spec-kit-preset-security-scan-governance
+  COMMIT: f32ffa15d49792fbb2e39801a929d9c26ae52b2f
+  TAG_OBJECT: 7a9a032e3d86b9f10f4b94cad60ef0d4bdac2cb6
+  RELEASE: '499637828'
+  ZIP: af28453b0a920054460161f314a48335d3176bff44be5b618eff54fa8e8e3b83
+  SBOM: 7db68ac5156f67dec71b4e1b03fbdd94051f437f173b78e7dce129443967381f
+  SUMS: afd7755688651b8b00454ba4071881d87c30a1e7eeece842ed558712c8c32fa1
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require exact immutable candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: &verify |
+          set -euo pipefail
+          test "$GITHUB_REPOSITORY" = "$REPO"
+          test "$(gh api "repos/$REPO/git/ref/tags/v0.1.0" --jq .object.sha)" = "$TAG_OBJECT"
+          test "$(gh api "repos/$REPO/git/tags/$TAG_OBJECT" --jq .object.sha)" = "$COMMIT"
+          test "$(gh api "repos/$REPO/immutable-releases" --jq .enabled)" = true
+          gh api "repos/$REPO/releases/$RELEASE" | jq -e '
+            .draft and (.prerelease|not) and .tag_name=="v0.1.0" and .target_commitish==env.COMMIT and
+            (.assets|length)==3 and
+            (.assets|map({key:.name,value:.digest})|from_entries)=={
+              "security-scan-governance-v0.1.0.zip":("sha256:"+env.ZIP),
+              "security-scan-governance-v0.1.0.spdx.json":("sha256:"+env.SBOM),
+              "SHA256SUMS":("sha256:"+env.SUMS)}'
+  publish:
+    needs: verify
+    environment: release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check approved assets again
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: *verify
+      - name: Publish this draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --method PATCH "repos/$REPO/releases/$RELEASE" -F draft=false --jq .html_url
