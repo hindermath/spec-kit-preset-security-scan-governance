@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "subject": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+        },
+        "feature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+        },
+        "run": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+        },
+        "series": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+        },
+        "base": {
+          "type": "string",
+          "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "head": {
+          "type": "string",
+          "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "mode": {
+          "enum": [
+            "pr",
+            "local"
+          ]
+        },
+        "scope": {
+          "const": "repository"
+        },
+        "contentSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "policySha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "predecessorSha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "repository",
+        "feature",
+        "run",
+        "series",
+        "base",
+        "head",
+        "mode",
+        "scope",
+        "contentSha256",
+        "policySha256",
+        "predecessorSha256"
+      ],
+      "additionalProperties": false
+    },
+    "reusedSubject": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+        },
+        "feature": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+        },
+        "run": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+        },
+        "series": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+        },
+        "base": {
+          "type": "string",
+          "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "head": {
+          "type": "string",
+          "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"
+        },
+        "mode": {
+          "enum": [
+            "pr",
+            "local"
+          ]
+        },
+        "scope": {
+          "const": "repository"
+        },
+        "contentSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "policySha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "predecessorSha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "repository",
+        "feature",
+        "run",
+        "series",
+        "base",
+        "head",
+        "mode",
+        "scope",
+        "contentSha256",
+        "policySha256",
+        "predecessorSha256"
+      ],
+      "additionalProperties": false
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+          },
+          "check": {
+            "enum": [
+              "static",
+              "dependencies",
+              "secrets",
+              "supplyChain",
+              "containers",
+              "ai",
+              "additional"
+            ]
+          },
+          "tool": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+          },
+          "origin": {
+            "enum": [
+              "local",
+              "ci"
+            ]
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "enum": [
+              "complete",
+              "running",
+              "failure",
+              "denied",
+              "logout",
+              "unknown"
+            ]
+          },
+          "format": {
+            "enum": [
+              "sarif",
+              "json"
+            ]
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "coverage": {
+            "const": "full"
+          },
+          "observedHead": {
+            "type": "string",
+            "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"
+          }
+        },
+        "required": [
+          "id",
+          "check",
+          "tool",
+          "version",
+          "origin",
+          "time",
+          "status",
+          "format",
+          "sha256",
+          "coverage"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "subject",
+    "reports"
+  ],
+  "additionalProperties": false
+}

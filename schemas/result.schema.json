@@ -1,0 +1,333 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "decision": {
+          "enum": [
+            "Pass",
+            "Blocked",
+            "NeedsRevalidation",
+            "Pending"
+          ]
+        },
+        "operation": {
+          "enum": [
+            "status",
+            "request",
+            "review"
+          ]
+        },
+        "subject": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "feature": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "run": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "series": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "base": {
+              "type": "string",
+              "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"
+            },
+            "head": {
+              "type": "string",
+              "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"
+            },
+            "mode": {
+              "enum": [
+                "pr",
+                "local"
+              ]
+            },
+            "scope": {
+              "const": "repository"
+            },
+            "contentSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "policySha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "predecessorSha256": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "repository",
+            "feature",
+            "run",
+            "series",
+            "base",
+            "head",
+            "mode",
+            "scope",
+            "contentSha256",
+            "policySha256",
+            "predecessorSha256"
+          ],
+          "additionalProperties": false
+        },
+        "reports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+              },
+              "check": {
+                "enum": [
+                  "static",
+                  "dependencies",
+                  "secrets",
+                  "supplyChain",
+                  "containers",
+                  "ai",
+                  "additional"
+                ]
+              },
+              "tool": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+              },
+              "origin": {
+                "enum": [
+                  "local",
+                  "ci"
+                ]
+              },
+              "time": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "status": {
+                "enum": [
+                  "complete",
+                  "running",
+                  "failure",
+                  "denied",
+                  "logout",
+                  "unknown"
+                ]
+              },
+              "format": {
+                "enum": [
+                  "sarif",
+                  "json"
+                ]
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "coverage": {
+                "const": "full"
+              },
+              "observedHead": {
+                "type": "string",
+                "pattern": "^([a-f0-9]{40}|[a-f0-9]{64})$"
+              },
+              "rules": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+                    },
+                    "severity": {
+                      "enum": [
+                        "Informational",
+                        "Low",
+                        "Medium",
+                        "High",
+                        "Critical"
+                      ]
+                    },
+                    "disposition": {
+                      "enum": [
+                        "open",
+                        "accepted",
+                        "recorded"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "severity",
+                    "disposition"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "check",
+              "tool",
+              "version",
+              "origin",
+              "time",
+              "status",
+              "format",
+              "sha256",
+              "coverage",
+              "rules",
+              "findings"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "receiptSha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+          }
+        },
+        "waived": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "revalidate": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "additional": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+        },
+        "validUntil": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "decision",
+        "operation",
+        "subject",
+        "reports",
+        "receiptSha256",
+        "required",
+        "waived",
+        "blockers",
+        "pending",
+        "revalidate",
+        "notes",
+        "additional"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "1.0"
+        },
+        "decision": {
+          "const": "Blocked"
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "decision",
+        "blockers"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

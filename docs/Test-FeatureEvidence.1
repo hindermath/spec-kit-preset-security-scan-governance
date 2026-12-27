@@ -1,0 +1,16 @@
+.TH TEST-FEATUREEVIDENCE 1
+.SH NAME
+Test-FeatureEvidence.sh \- Feature-Nachweise prüfen / check feature evidence
+.SH SYNOPSIS
+.B bash scripts/Test-FeatureEvidence.sh
+request|status|review --policy FILE --policy-sha256 HEX --series ID --feature ID --run ID --mode local|pr
+[--base COMMIT] [--head COMMIT] [--receipt FILE --receipt-sha256 HEX]
+[--handoff FILE --handoff-sha256 HEX --predecessor ID]
+.SH DESCRIPTION
+Im Git-Wurzelordner mit extern bestätigten Prüfsummen starten.
+Nur review mit Pass erlaubt die Übergabe.
+.PP
+Start at the Git root with independently approved evidence pins.
+Only a passing review permits handoff.
+.SH EXIT STATUS
+0 Pass, 1 Blocked/Pending/NeedsRevalidation, 2 Aufruffehler / usage error.
