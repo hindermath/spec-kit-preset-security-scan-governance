@@ -1,0 +1,441 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+    },
+    "maxHours": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 720
+    },
+    "additional": {
+      "enum": [
+        "none",
+        "daybreak"
+      ]
+    },
+    "checks": {
+      "type": "object",
+      "properties": {
+        "static": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "origins": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "local",
+                  "ci"
+                ]
+              },
+              "minItems": 1
+            },
+            "rules": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "install": {
+              "type": "object",
+              "properties": {
+                "macOS": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "Linux": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "Windows": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "macOS",
+                "Linux",
+                "Windows"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "origins",
+            "rules",
+            "install"
+          ],
+          "additionalProperties": false
+        },
+        "secrets": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "origins": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "local",
+                  "ci"
+                ]
+              },
+              "minItems": 1
+            },
+            "rules": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "install": {
+              "type": "object",
+              "properties": {
+                "macOS": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "Linux": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "Windows": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "macOS",
+                "Linux",
+                "Windows"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "origins",
+            "rules",
+            "install"
+          ],
+          "additionalProperties": false
+        },
+        "ai": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "origins": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "local",
+                  "ci"
+                ]
+              },
+              "minItems": 1
+            },
+            "rules": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+            },
+            "install": {
+              "type": "object",
+              "properties": {
+                "macOS": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "Linux": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                "Windows": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "macOS",
+                "Linux",
+                "Windows"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "tool",
+            "origins",
+            "rules",
+            "install"
+          ],
+          "additionalProperties": false
+        },
+        "dependencies": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "tool": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+                },
+                "origins": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "local",
+                      "ci"
+                    ]
+                  },
+                  "minItems": 1
+                },
+                "rules": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+                },
+                "install": {
+                  "type": "object",
+                  "properties": {
+                    "macOS": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "Linux": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "Windows": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "required": [
+                    "macOS",
+                    "Linux",
+                    "Windows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "tool",
+                "origins",
+                "rules",
+                "install"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "waiver": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "waiver"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "supplyChain": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "tool": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+                },
+                "origins": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "local",
+                      "ci"
+                    ]
+                  },
+                  "minItems": 1
+                },
+                "rules": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+                },
+                "install": {
+                  "type": "object",
+                  "properties": {
+                    "macOS": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "Linux": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "Windows": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "required": [
+                    "macOS",
+                    "Linux",
+                    "Windows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "tool",
+                "origins",
+                "rules",
+                "install"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "waiver": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "waiver"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "containers": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "tool": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+                },
+                "origins": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "local",
+                      "ci"
+                    ]
+                  },
+                  "minItems": 1
+                },
+                "rules": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+                },
+                "install": {
+                  "type": "object",
+                  "properties": {
+                    "macOS": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "Linux": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "Windows": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    }
+                  },
+                  "required": [
+                    "macOS",
+                    "Linux",
+                    "Windows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "tool",
+                "origins",
+                "rules",
+                "install"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "waiver": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                }
+              },
+              "required": [
+                "waiver"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "static",
+        "secrets",
+        "ai",
+        "dependencies",
+        "supplyChain",
+        "containers"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "repository",
+    "revision",
+    "maxHours",
+    "additional",
+    "checks"
+  ],
+  "additionalProperties": false
+}

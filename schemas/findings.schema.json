@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+          },
+          "severity": {
+            "enum": [
+              "Informational",
+              "Low",
+              "Medium",
+              "High",
+              "Critical"
+            ]
+          },
+          "acceptance": {
+            "type": "object",
+            "properties": {
+              "owner": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "scope": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:@/-]{0,127}$"
+              },
+              "recheck": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "expires": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "required": [
+              "owner",
+              "reason",
+              "scope",
+              "recheck",
+              "expires"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "severity"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "findings"
+  ],
+  "additionalProperties": false
+}

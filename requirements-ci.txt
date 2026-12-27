@@ -1,0 +1,2 @@
+specify-cli @ git+https://github.com/github/spec-kit.git@e802a7dd52a6eceba9403cbbf40e60dced043238
+jsonschema==4.25.1

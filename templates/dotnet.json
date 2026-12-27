@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "repository": "sample-dotnet",
+  "revision": "1",
+  "maxHours": 24,
+  "additional": "none",
+  "checks": {
+    "static": {
+      "tool": "dotnet-analyzers",
+      "origins": [
+        "local",
+        "ci"
+      ],
+      "rules": "project-1",
+      "install": {
+        "macOS": "Install / Einrichtung · macOS · .NET SDK · macOS · https://dotnet.microsoft.com/download",
+        "Linux": "Install / Einrichtung · Linux · .NET SDK · Linux · https://dotnet.microsoft.com/download",
+        "Windows": "Install / Einrichtung · Windows · .NET SDK · Windows · https://dotnet.microsoft.com/download"
+      }
+    },
+    "dependencies": {
+      "tool": "nuget-audit",
+      "origins": [
+        "local",
+        "ci"
+      ],
+      "rules": "project-1",
+      "install": {
+        "macOS": "Install / Einrichtung · macOS · .NET SDK · macOS · https://dotnet.microsoft.com/download",
+        "Linux": "Install / Einrichtung · Linux · .NET SDK · Linux · https://dotnet.microsoft.com/download",
+        "Windows": "Install / Einrichtung · Windows · .NET SDK · Windows · https://dotnet.microsoft.com/download"
+      }
+    },
+    "secrets": {
+      "tool": "gitleaks",
+      "origins": [
+        "local",
+        "ci"
+      ],
+      "rules": "project-1",
+      "install": {
+        "macOS": "Install / Einrichtung · macOS · Gitleaks · https://github.com/gitleaks/gitleaks/releases",
+        "Linux": "Install / Einrichtung · Linux · Gitleaks · https://github.com/gitleaks/gitleaks/releases",
+        "Windows": "Install / Einrichtung · Windows · Gitleaks · https://github.com/gitleaks/gitleaks/releases"
+      }
+    },
+    "supplyChain": {
+      "tool": "artifact-review",
+      "origins": [
+        "local",
+        "ci"
+      ],
+      "rules": "project-1",
+      "install": {
+        "macOS": "Install / Einrichtung · macOS · Configure the project artifact provider / Projektnachweis für Artefakte einrichten",
+        "Linux": "Install / Einrichtung · Linux · Configure the project artifact provider / Projektnachweis für Artefakte einrichten",
+        "Windows": "Install / Einrichtung · Windows · Configure the project artifact provider / Projektnachweis für Artefakte einrichten"
+      }
+    },
+    "containers": {
+      "waiver": "No container deliverable in this sample. Review on introduction of an image."
+    },
+    "ai": {
+      "tool": "project-ai-review",
+      "origins": [
+        "local",
+        "ci"
+      ],
+      "rules": "project-1",
+      "install": {
+        "macOS": "Install / Einrichtung · macOS · Configure the approved AI reviewer / Freigegebenes KI-Review einrichten",
+        "Linux": "Install / Einrichtung · Linux · Configure the approved AI reviewer / Freigegebenes KI-Review einrichten",
+        "Windows": "Install / Einrichtung · Windows · Configure the approved AI reviewer / Freigegebenes KI-Review einrichten"
+      }
+    }
+  }
+}
