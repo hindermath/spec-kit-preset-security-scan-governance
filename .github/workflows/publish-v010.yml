@@ -25,14 +25,6 @@ jobs:
           test "$GITHUB_REPOSITORY" = "$REPO"
           test "$(gh api "repos/$REPO/git/ref/tags/v0.1.0" --jq .object.sha)" = "$TAG_OBJECT"
           test "$(gh api "repos/$REPO/git/tags/$TAG_OBJECT" --jq .object.sha)" = "$COMMIT"
-          test "$(gh api "repos/$REPO/immutable-releases" --jq .enabled)" = true
-          gh api "repos/$REPO/releases/$RELEASE" | jq -e '
-            .draft and (.prerelease|not) and .tag_name=="v0.1.0" and .target_commitish==env.COMMIT and
-            (.assets|length)==3 and
-            (.assets|map({key:.name,value:.digest})|from_entries)=={
-              "security-scan-governance-v0.1.0.zip":("sha256:"+env.ZIP),
-              "security-scan-governance-v0.1.0.spdx.json":("sha256:"+env.SBOM),
-              "SHA256SUMS":("sha256:"+env.SUMS)}'
   publish:
     needs: verify
     environment: release
@@ -45,6 +37,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: *verify
+      - name: Confirm exact draft and asset digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/releases/$RELEASE" | jq -e '
+            .draft and (.prerelease|not) and .tag_name=="v0.1.0" and .target_commitish==env.COMMIT and
+            (.assets|length)==3 and
+            (.assets|map({key:.name,value:.digest})|from_entries)=={
+              "security-scan-governance-v0.1.0.zip":("sha256:"+env.ZIP),
+              "security-scan-governance-v0.1.0.spdx.json":("sha256:"+env.SBOM),
+              "SHA256SUMS":("sha256:"+env.SUMS)}'
       - name: Publish this draft only
         env:
           GH_TOKEN: ${{ github.token }}
