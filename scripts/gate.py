@@ -120,6 +120,10 @@ def snapshot(a, policy):
     baseline = set(git('ls-tree', '-r', '-z', '--name-only', base).split(b'\0'))
     paths = (set(rows.split(b'\0')) | baseline) - {b''}
     require(paths, 'empty scope')
+    visible = set(rows.split(b'\0')) - {b''}
+    for component in a.required_component:
+        require(os.fsencode(component) in visible and (ROOT / component).is_file(),
+                'required component missing or ignored')
     content = hashlib.sha256()
     entries = {}
     if a.mode == 'pr':
@@ -172,7 +176,10 @@ def check_handoff(a, subject):
     previous = load(a.handoff, a.handoff_sha256)
     require(previous['schemaVersion'] == '1.0' and previous['decision'] == 'Pass'
             and previous['operation'] == 'review' and previous['reports']
-            and not previous['blockers'], 'invalid handoff')
+            and not previous['blockers'] and not previous['pending'] and not previous['revalidate']
+            and re.fullmatch('[a-f0-9]{64}', previous['receiptSha256'])
+            and all(r['origin'] and re.fullmatch('[a-f0-9]{64}', r['sha256'])
+                    for r in previous['reports']), 'invalid handoff')
     old = previous['subject']
     require(old['feature'] == label(a.predecessor) and old['feature'] != subject['feature']
             and all(old[key] == subject[key] for key in ('repository', 'series','policySha256')),
@@ -227,6 +234,16 @@ def evaluate(a):
     ttl = timedelta(hours=policy['maxHours'])
     expiry = [end] if end else []
     blockers, waiting, stale, notes, results = [], [], [], [], []
+    require(0 <= a.horizon_hours <= 8760, 'invalid review horizon')
+
+    def warn(token, limit):
+        if limit <= NOW:
+            stale.append(token + ': expired')
+        elif limit <= NOW + timedelta(hours=a.horizon_hours):
+            notes.append(token + ': renew by ' + limit.isoformat())
+
+    if end:
+        warn('predecessor/' + a.predecessor, end)
     done = {}
     system = {'Darwin':'macOS'}.get(platform.system(), platform.system())
     extra = 'local-only' if a.mode == 'local' else 'disabled'
@@ -265,12 +282,14 @@ def evaluate(a):
             label(e['version'])
             stamp = instant(e['time'])
             require(stamp <= NOW, 'future report')
+            offset = len(expiry)
             expiry.append(stamp + ttl)
             raw = load(a.receipt.with_name(token + '.json'), e['sha256'])
             status = e['status']
             require(e['coverage'] == 'full' and status in
                     ('complete','failure','denied','logout','running','unknown'), 'incomplete report')
             issues = [assess(f, a.feature, expiry) for f in extract(e, raw)]
+            warn(key + '/' + token, min(expiry[offset:]))
             if key == 'additional' and (status == 'complete' or issues):
                 require(e.get('observedHead') == a.head, 'missing additional job commit')
             if any(f['disposition'] == 'open' for f in issues):
@@ -329,6 +348,10 @@ def main():
     parser.add_argument('--head')
     parser.add_argument('--base')
     parser.add_argument('--predecessor')
+    parser.add_argument('--horizon-hours', type=int, default=0,
+                        help='Vorlaufzeit / warn before expiry (0–8760 hours)')
+    parser.add_argument('--required-component', action='append', default=[],
+                        help='Pflichtdatei / expected repository file, repeatable')
     args = parser.parse_args()
     try:
         decision = evaluate(args)
