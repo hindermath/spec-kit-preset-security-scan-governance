@@ -160,6 +160,23 @@ class TestGate(unittest.TestCase):
         run['invocations'] = []
         self.run_gate(expected='Blocked')
 
+    def test_inventory_and_horizon(self):
+        self.extra = ["--required-component", "Main.cs", "--horizon-hours", str(self.policy["maxHours"])]
+        result = self.run_gate()
+        self.assertTrue(any("attempt-0" in n for n in result["notes"]))
+        self.extra += ["--required-component", "build.sh"]
+        (self.repo / ".git/info/exclude").write_text("build.sh\n")
+        (self.repo / "build.sh").write_bytes(b"build")
+        self.assertIn("component", self.run_gate(expected="Blocked")["blockers"][0])
+
+    def test_inconsistent_predecessor(self):
+        result = self.run_gate()
+        result["pending"] = ["unfinished"]
+        digest = put(self.folder / "prev.json", result)
+        self.extra = ["--handoff", str(self.folder / "prev.json"), "--handoff-sha256", digest,
+                      "--predecessor", "calc", "--feature", "next"]
+        self.assertIn("handoff", self.run_gate(expected="Blocked")["blockers"][0])
+
     def test_chain(self):
         result = self.run_gate()
         self.assertEqual(result, self.run_gate())
