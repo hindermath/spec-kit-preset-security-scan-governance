@@ -48,7 +48,7 @@ bash "$gate" review "${opts[@]}" --receipt "$dir/receipt.json" --receipt-sha256 
 
 ## Auswertung
 
-- `info` zeigt 0.1.0. Ohne Beleg melden Status und Auftrag `Blocked`
+- `info` zeigt 0.2.0. Ohne Beleg melden Status und Auftrag `Blocked`
   (Exit 1) und nennen Pflichtwerkzeuge samt Plattformhinweis. Eine fehlende
   Rückmeldung bedeutet fehlenden Nachweis. Die Verfügbarkeit des Werkzeugs
   im CI-System muss der Betreiber bestätigen. Es gibt keine automatische Installation.
@@ -94,7 +94,7 @@ Run one example above. The sibling folders contain the trusted source and
 external evidence. Supply independently confirmed pins as environment
 variables. Use real series, feature and run IDs. Do not trust PR-supplied pins.
 
-Expect 0.1.0 from info. Status and request without proof return Blocked (1)
+Expect 0.2.0 from info. Status and request without proof return Blocked (1)
 with platform guidance. Check tool availability with the operator. Nothing
 is installed automatically. The approved issuer verifies execution, scope,
 origins, mandatory tools and AI review, then binds the exact request subject

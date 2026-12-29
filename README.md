@@ -1,6 +1,6 @@
 # Security Scan Governance
 
-**v0.1.0 · Entwicklung / Development · MIT**
+**v0.2.0 · Paket / Package · MIT**
 
 Dieses eigenständige Spec-Kit-Preset prüft vor jedem Feature-Abschluss,
 ob die freigegebenen technischen Berichte und das KI-Review zum aktuellen
