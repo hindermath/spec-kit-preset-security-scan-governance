@@ -28,8 +28,8 @@ class Install(unittest.TestCase):
             originals = {p:p.read_bytes() for p in skills.glob('*/SKILL.md')}
             for i in range(2):
                 preset('add','--dev',str(package),'--priority','16')
-                self.assertIn('0.1.0',preset('info',NAME))
-                self.assertIn('0.1.0',preset('list'))
+                self.assertIn('0.2.0',preset('info',NAME))
+                self.assertIn('0.2.0',preset('list'))
                 self.assertIn(NAME,preset('resolve','security-scan-policy'))
                 for suffix in ('','-status','-review'):
                     p = skills / ('speckit-security-scan'+suffix) / 'SKILL.md'

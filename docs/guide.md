@@ -48,7 +48,7 @@ bash "$gate" review "${opts[@]}" --receipt "$dir/receipt.json" --receipt-sha256 
 
 ## Auswertung
 
-- `info` zeigt 0.1.0. Ohne Beleg melden Status und Auftrag `Blocked`
+- `info` zeigt 0.2.0. Ohne Beleg melden Status und Auftrag `Blocked`
   (Exit 1) und nennen Pflichtwerkzeuge samt Plattformhinweis. Eine fehlende
   Rückmeldung bedeutet fehlenden Nachweis. Die Verfügbarkeit des Werkzeugs
   im CI-System muss der Betreiber bestätigen. Es gibt keine automatische Installation.
@@ -94,7 +94,7 @@ Run one example above. Skip the `add --dev` line if you installed the [archive](
 external evidence. Supply independently confirmed pins as environment
 variables. Use real series, feature and run IDs. Do not trust PR-supplied pins.
 
-Expect 0.1.0 from info. Status and request without proof return Blocked (1)
+Expect 0.2.0 from info. Status and request without proof return Blocked (1)
 with platform guidance. Check tool availability with the operator. Nothing
 is installed automatically. The approved issuer verifies execution, scope,
 origins, mandatory tools and AI review, then binds the exact request subject
@@ -125,3 +125,29 @@ EN: Supply exactly one run with matching driver name and version, at least
 one invocation and all executions successful. Each result requires ruleId
 and explicit properties.severity. Use the reviewed JSON format for accepted
 Low decisions. Empty results require attested completion and full coverage.
+
+## Prüfumfang und Fristen / Scope and expiry
+
+DE: Vor dem Lauf Verfahren, unabhängige Prüfstelle, erlaubte Quellen, Datenarten, Ziele und
+Entscheidungsbefugnisse festhalten. Nur mit diesem Auftrag technische Ergebnisse automatisch
+auswerten. Übermittlung ersetzt keine Bestätigung. Status bleibt lesend. Bei jedem Aufruf
+`--required-component` für jede Pflichtdatei einschließlich Build und Wartung wiederholen.
+`--horizon-hours` auf die erwartete Dauer bis zur Übergabe aufrunden.
+
+Vor jedem Feature die gebundene Kette bis zum ersten Vorgänger prüfen. Das früheste
+`validUntil` gilt. Bei Warnung die betroffene Quittung über Berichts-ID, Herkunft und Hash
+identifizieren, vor Ablauf gezielt erneuern und nachgelagerte Bindungen neu prüfen.
+Unveränderte gültige Belege behalten. Nur ein unabhängiges aktuelles `Pass` erlaubt die
+technische Übergabe. Die persönliche Abnahme bleibt separat.
+
+EN: Before the run record the method, independent reviewer, allowed sources, data classes,
+destinations and decision authority. Process technical results automatically only within
+this order. Transfer permission cannot confirm results. Status remains read-only. On every
+invocation repeat `--required-component` for each required file including build and
+maintenance. Round expected time to handoff up to whole hours for `--horizon-hours`.
+
+Before each feature verify the pinned chain back to the first predecessor. The earliest
+`validUntil` governs. On warning identify the affected receipt by report ID, origin and
+digest, renew it before expiry and recheck downstream bindings. Retain unchanged valid
+evidence. Only a current independent `Pass` permits technical handoff. Personal acceptance
+stays separate.
