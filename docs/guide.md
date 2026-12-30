@@ -2,7 +2,7 @@
 
 Start im Git-Wurzelordner eines **isolierten**, bereits mit Codex-Skills initialisierten
 Testprojekts mit mindestens einem Commit. Benötigt werden Git, Spec Kit 0.12.11,
-Python ab 3.11 und PowerShell 7 oder Bash. Die verfügbare lokale Quelle liegt im
+Python ab 3.11 und PowerShell 7 oder Bash. Die folgenden Beispiele nutzen die lokale Entwicklungsvariante. Wenn du bereits das [Archiv](../README.md#preset-start) installiert hast, überspringe die Zeile mit `add --dev`. Die lokale Quelle liegt im
 Nachbarordner `spec-kit-preset-security-scan-governance`. Vorher die vorhandenen
 generierten Skills und die Registry außerhalb des Projekts sichern und prüfen.
 Bei eigenen Änderungen nur in einer frischen Testkopie fortfahren.
@@ -80,17 +80,17 @@ bash "$gate" review "${opts[@]}" --receipt "$dir/receipt.json" --receipt-sha256 
   aktualisieren. Unabhängige Serien brauchen eigene Kennungen.
 - Rückweg im isolierten Git-Wurzelordner für beide Shells über
   `specify preset remove security-scan-governance`. Bei Spec Kit 0.12.11
-  kann `.agents/skills/speckit-implement/SKILL.md` fehlen. Nur die fehlende
-  Datei aus der geprüften Sicherung dieses Projekts wiederherstellen.
-  Alle ursprünglichen Skills byteweise vergleichen und Preset-Liste prüfen.
-  Bei Abweichungen vor einer weiteren Installation anhalten.
+  kann `.agents/skills/speckit-implement/SKILL.md` fehlen. Auch vorhandene Dateien können sich geändert haben.
+  Vergleiche alle Befehle und die Registry byteweise mit der Sicherung.
+  Halte bei Unterschieden an. Stelle den vollständigen geprüften Ausgangsstand
+  in der isolierten Kopie wieder her und prüfe Dateien und Preset-Liste erneut.
 
 ## English
 
 Start at the Git root of a disposable initialized Codex skills project with
 one commit, Git, Spec Kit 0.12.11, Python 3.11+ and PowerShell 7 or Bash.
 Keep verified snapshots of existing skills and registry outside the checkout.
-Run one example above. The sibling folders contain the trusted source and
+Run one example above. Skip the `add --dev` line if you installed the [archive](../README.md#preset-start). The sibling folders contain the trusted source and
 external evidence. Supply independently confirmed pins as environment
 variables. Use real series, feature and run IDs. Do not trust PR-supplied pins.
 
@@ -110,9 +110,7 @@ may attest unchanged local evidence using `reusedSubject`. Reassess combined
 work and keep all required PR checks. Supply the immutable prior review via
 `--handoff`, `--handoff-sha256` and `--predecessor` for dependent work.
 Verify the expected producer and chain independently. Remove the preset
-with the command above. Restore a missing implementation skill from the
-verified project backup only. Compare all original skills byte for byte
-and verify the preset list before proceeding.
+with the command above. Removal can leave missing or changed files. Compare all commands and the registry byte for byte with the backup. Stop on any difference. Restore the complete verified baseline in the isolated copy and recheck all files and the preset list.
 
 ## SARIF 2.1.0
 
