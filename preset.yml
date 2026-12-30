@@ -2,7 +2,7 @@ schema_version: "1.0"
 preset:
   id: "security-scan-governance"
   name: "Security Scan Governance"
-  version: "0.2.0"
+  version: "0.2.1"
   description: "Checks pinned feature evidence before completion and dependent handoff."
   author: "Thorsten Hindermann"
   repository: "https://github.com/hindermath/spec-kit-preset-security-scan-governance"
