@@ -1,6 +1,6 @@
 # Security Scan Governance
 
-<!-- current-package: 0.2.0 -->
+<!-- current-package: 0.2.1 -->
 
 [Anleitung auf Deutsch](docs/user-guide.md) · [English overview](README.EN.md) · [English guide](docs/user-guide.EN.md)
 
@@ -10,13 +10,17 @@ Prüfe vor der Übergabe, ob die bestätigten Berichte zur aktuellen Änderung g
 
 ## Einstieg / Getting started
 
-**v0.2.0** · Spec Kit `>=0.12.11` · Priorität / Priority **16**
+**v0.2.1** · Spec Kit `>=0.12.11` · Priorität / Priority **16**
 
 1. Öffne den Hauptordner deines Spec-Kit-Projekts mit `.specify`. Prüfe den Pfad mit `Get-Location` in PowerShell 7 oder `pwd` in Bash.
 2. Prüfe mit `specify preset list`, was bereits installiert ist. Wenn das Preset aufgelistet ist, vergleiche die Ausgabe von `specify preset info security-scan-governance` mit der [Paketbeschreibung](preset.yml). Arbeite in einem isolierten Git-Projekt mit einem Commit, Codex-Skills und Python ab 3.11. Sichere vor der Installation die Befehle und die Registry außerhalb des Projekts.
 3. Fehlt das Preset, prüfe die Voraussetzungen und das freigegebene Archiv vor der [Installation](#preset-install). Ist es vorhanden, beginne mit dem [Beispiel](docs/user-guide.md#example).
 
-[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-security-scan-governance/releases/tag/v0.2.0)
+[Veröffentlichung](https://github.com/hindermath/spec-kit-preset-security-scan-governance/releases) · [Versionshinweise v0.2.1](docs/release-0.2.1-validation.md)
+
+Installiere v0.2.1 erst, wenn die Version und ihr geprüftes Archiv auf der Release-Seite verfügbar sind.
+
+Install v0.2.1 only once the release page lists this version and its verified archive.
 
 **English**
 
@@ -37,7 +41,7 @@ Im isolierten Testprojekt die Agentenbefehle und die Liste der installierten Pre
 In an isolated test project, back up agent commands and the preset registry outside the project. Choose either this archive or the local development option in the manual.
 
 ```text
-specify preset add --from https://github.com/hindermath/spec-kit-preset-security-scan-governance/archive/refs/tags/v0.2.0.zip --priority 16
+specify preset add --from https://github.com/hindermath/spec-kit-preset-security-scan-governance/archive/refs/tags/v0.2.1.zip --priority 16
 specify preset info security-scan-governance
 ```
 
